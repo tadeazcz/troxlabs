@@ -45,6 +45,10 @@ html {
   scroll-padding-top: 84px;
 }
 
+html.is-wheel-scrolling {
+  scroll-behavior: auto;
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
@@ -1283,6 +1287,8 @@ h3 {
   position: relative;
   height: 68px;
   margin-bottom: 10px;
+  user-select: none;
+  cursor: pointer;
 }
 
 .roadmap-rail-base {
@@ -1348,10 +1354,23 @@ h3 {
   left: 0;
   width: 60px;
   height: 48px;
-  transform: translateX(-50%);
-  transition: left 680ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   z-index: 4;
+}
+
+.roadmap-cart.is-scroll-driven {
+  transition: none;
+}
+
+.roadmap-cart.is-dragging {
+  cursor: grabbing;
+  transition: none;
 }
 
 .roadmap-cart-hull {
@@ -1782,6 +1801,14 @@ h3 {
     height: 60px;
     transform: translateY(0px);
     transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .roadmap-cart.is-scroll-driven {
+    transition: none;
+  }
+
+  .roadmap-cart.is-dragging {
+    transition: none;
   }
 
   .roadmap-cart-hull {
