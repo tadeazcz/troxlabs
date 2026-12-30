@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="TroxLabs">
+  <rect width="32" height="32" rx="6" fill="#1C1917"/>
+  <!-- Top T rim -->
+  <rect x="9.5" y="5" width="13" height="3.5" rx="0.8" fill="#FAF3E8"/>
+  <!-- Orange liquid drawn behind outline for zero gap -->
+  <polygon points="10.2,18.2 21.8,18.2 25.8,24.8 24,27 8,27 6.2,24.8" fill="#F48C37"/>
+  <!-- Flask outline -->
+  <path d="M12.5 8.5h7v5.2l6.2 10.6A2.2 2.2 0 0 1 23.8 27H8.2a2.2 2.2 0 0 1-1.9-3.3l6.2-10.6V8.5z" fill="none" stroke="#FAF3E8" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- X mark in liquid -->
+  <path d="M13.6 20.1l4.8 4.1M18.4 20.1l-4.8 4.1" stroke="#1C1917" stroke-width="1.9" stroke-linecap="square"/>
+</svg>

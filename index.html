@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TroxLabs - Paper 1.21-26.3+ Plugin Ports &amp; Custom Plugins</title>
+  <meta name="description" content="Minecraft Paper plugin developer. Ports to 1.21-26.3+ from $25, custom plugins from $40. Video demo before you pay. Discord: troxes.">
+  <!-- TODO: TODO_VERIFY_PAGES_URL - verify https://tadeazcz.github.io/troxlabs/ resolves HTTP 200 after enabling GitHub Pages -->
+  <link rel="canonical" href="https://tadeazcz.github.io/troxlabs/">
+  <meta name="theme-color" content="#D96B27">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- OpenGraph / Discord Embed -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TroxLabs">
+  <meta property="og:title" content="TroxLabs - Paper 1.21-26.3+ Plugin Ports &amp; Custom Plugins">
+  <meta property="og:description" content="Minecraft Paper plugin developer. Ports to 1.21-26.3+ from $25, custom plugins from $40. Video demo before you pay. Discord: troxes.">
+  <meta property="og:url" content="https://tadeazcz.github.io/troxlabs/">
+  <meta property="og:image" content="https://tadeazcz.github.io/troxlabs/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TroxLabs - Paper 1.21-26.3+ Plugins &amp; Ports. 60s Video Demo Before You Pay.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TroxLabs - Paper 1.21-26.3+ Plugin Ports &amp; Custom Plugins">
+  <meta name="twitter:description" content="Minecraft Paper plugin developer. Ports to 1.21-26.3+ from $25, custom plugins from $40. Video demo before you pay. Discord: troxes.">
+  <meta name="twitter:image" content="https://tadeazcz.github.io/troxlabs/assets/og-banner.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "TroxLabs",
+        "alternateName": "troxes",
+        "jobTitle": "Minecraft Paper Plugin Developer",
+        "url": "https://tadeazcz.github.io/troxlabs/",
+        "sameAs": [
+          "https://discord.gg/sSWRGkjNM6",
+          "https://builtbybit.com/creators/troxes.378156/",
+          "https://www.spigotmc.org/members/troxes.1371043/"
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "TroxLabs Paper Plugin Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Paper 1.21-26.3+ Port & Bugfix",
+            "description": "Launch pricing for the first 3 clients (standard $50). Free 10-minute repo check, source code required, Paper API only (no NMS, no dead repos). Verified live on Paper 26.3. 48-72h turnaround.",
+            "price": "25",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "name": "Small Custom Plugin",
+            "description": "Launch pricing for the first 3 clients (standard $80). 1 focused gameplay, economy, or native Paper Dialog mechanic with clean YAML/MiniMessage config, tested live on Paper 26.3 against edge-cases & common exploits. 48-72h turnaround.",
+            "price": "40",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Section 1: Sticky Nav -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TroxLabs home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="28" height="28">
+        <span class="brand-name">TroxLabs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-primary btn-nav"
+          href="https://discord.gg/sSWRGkjNM6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Discord →</a>
+      </div>
+    </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- Section 2: Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">Paper 1.21-26.3+ · 48-72h delivery</p>
+        <h1 id="hero-title">Paper plugins and 26.3 ports, built fast and tested live.</h1>
+        <p class="hero-sub">Updates for plugins that broke on 1.21+, and small custom mechanics with clean configs. You see a video demo before you pay.</p>
+
+        <div class="hero-ctas">
+          <a
+            class="btn btn-primary btn-lg"
+            href="https://discord.gg/sSWRGkjNM6"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Message troxes on Discord</a>
+          <button
+            type="button"
+            class="btn btn-secondary btn-lg"
+            data-copy-discord="troxes"
+          >Copy Discord: troxes</button>
+        </div>
+
+        <p class="hero-micro">Replies usually within a few hours · Launch pricing for the first 3 clients</p>
+        <p class="hero-proof">Published on <a href="https://builtbybit.com/creators/troxes.378156/" target="_blank" rel="noopener noreferrer">BuiltByBit</a>: GearEvolution · AgeProgression · LootSpin</p>
+
+        <a class="hero-scroll-cue" href="#pricing" data-scroll-cue>
+          <span>Pricing &amp; proof</span>
+          <svg class="hero-scroll-cue-icon" width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">
+            <path d="M6 1V12M2.5 8.5L6 12L9.5 8.5" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: Pricing & Zero-Risk Bar -->
+    <section class="section section-pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <h2 id="pricing-title">Two simple offers</h2>
+            <p class="section-lead">Clear fixed prices in USD for the first 3 clients. Pay only after you see proof it runs.</p>
+          </div>
+          <p class="badge-launch">Launch Pricing - First 3 Clients</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card pricing-card">
+            <div class="card-top">
+              <span class="spec-tag">TIER-01</span>
+              <h3>Paper 1.21-26.3+ Port &amp; Bugfix</h3>
+              <p class="price-row">
+                <span class="price-launch">$25</span>
+                <span class="price-std">std $50</span>
+              </p>
+              <p class="card-summary">Get an existing plugin running cleanly on modern Paper builds.</p>
+            </div>
+
+            <ul class="feature-list">
+              <li>Mandatory free 10-minute repo check before work starts</li>
+              <li>Source code required (no compiled-only jars)</li>
+              <li>Paper API only - no NMS, no dead repos</li>
+              <li>Verified live on Paper 26.3</li>
+              <li>48-72h turnaround</li>
+            </ul>
+            <a
+              class="btn btn-secondary btn-block"
+              href="https://discord.gg/sSWRGkjNM6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Request a port</a>
+          </article>
+
+          <article class="card pricing-card pricing-card-featured">
+            <div class="card-top">
+              <span class="spec-tag spec-tag-accent">TIER-02</span>
+              <h3>Small Custom Plugin</h3>
+              <p class="price-row">
+                <span class="price-launch">$40</span>
+                <span class="price-std">std $80</span>
+              </p>
+              <p class="card-summary">One focused mechanic, built cleanly and ready to drop into your plugins folder.</p>
+            </div>
+
+            <ul class="feature-list">
+              <li>1 focused gameplay, economy, or native Paper Dialog mechanic</li>
+              <li>Clean YAML and MiniMessage configuration</li>
+              <li>Tested live on Paper 26.3</li>
+              <li>Tested against edge-cases &amp; common exploits</li>
+              <li>48-72h turnaround</li>
+            </ul>
+            <a
+              class="btn btn-primary btn-block"
+              href="https://discord.gg/sSWRGkjNM6"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Request a plugin</a>
+          </article>
+        </div>
+
+        <div class="zerorisk-bar" role="note">
+          <p>Zero-Risk Policy - orders under $50: watch a 60-second uncut demo and a clean console log before you pay. Test server access on request. 50% deposit for $50+ projects. No anticheats or raw NMS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Published Work -->
+    <section class="section section-work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="work-title">Published work</h2>
+          <p class="section-lead">Released Minecraft plugins built for live servers.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="card work-card">
+            <div class="work-media" data-fallback-label="GearEvolution">
+              <img src="assets/gearevolution.png" alt="GearEvolution plugin screenshot in Minecraft" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3>GearEvolution</h3>
+                <span class="spec-tag">01</span>
+              </div>
+              <!-- TODO: TODO_WORK_SUMMARIES - confirm exact 1-line summary for GearEvolution -->
+              <p>Progressive gear upgrade plugin with configurable tiers and clean Paper API hooks.</p>
+              <a class="text-link" href="https://builtbybit.com/resources/gearevolution-advanced-tool-leveling.77098/" target="_blank" rel="noopener noreferrer">View on BuiltByBit</a>
+            </div>
+          </article>
+
+          <article class="card work-card">
+            <div class="work-media" data-fallback-label="AgeProgression">
+              <img src="assets/ageprogression.png" alt="AgeProgression plugin screenshot in Minecraft" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3>AgeProgression</h3>
+                <span class="spec-tag">02</span>
+              </div>
+              <!-- TODO: TODO_WORK_SUMMARIES - confirm exact 1-line summary for AgeProgression -->
+              <p>Era-based progression system unlocking content through configurable YAML milestones.</p>
+              <a class="text-link" href="https://builtbybit.com/resources/ageprogression-progress-quests.126086/" target="_blank" rel="noopener noreferrer">View on BuiltByBit</a>
+            </div>
+          </article>
+
+          <article class="card work-card">
+            <div class="work-media" data-fallback-label="LootSpin">
+              <img src="assets/lootspin.png" alt="LootSpin plugin screenshot in Minecraft" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3>LootSpin</h3>
+                <span class="spec-tag">03</span>
+              </div>
+              <!-- TODO: TODO_WORK_SUMMARIES - confirm exact 1-line summary for LootSpin -->
+              <p>Lightweight reward spin mechanic with MiniMessage formatting and exploit-checked claim logic.</p>
+              <a class="text-link" href="https://builtbybit.com/resources/lootspin-item-gambling.126723/" target="_blank" rel="noopener noreferrer">View on BuiltByBit</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Delivery Roadmap -->
+    <section class="section section-process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head section-head-split roadmap-head">
+          <h2 id="process-title">Delivery Roadmap</h2>
+          <span class="roadmap-status" data-roadmap-status>Stop 01 / 04 · Auto</span>
+        </div>
+
+        <div class="roadmap-stage" data-roadmap-stage>
+          <div class="roadmap-rail-zone" data-roadmap-rail aria-hidden="true">
+            <div class="roadmap-rail-base pixel-sprite" data-rail-base></div>
+            <div class="roadmap-rail-powered pixel-sprite" data-rail-powered></div>
+
+            <span class="roadmap-tick" data-tick="0" data-reached="true" data-active="true"></span>
+            <span class="roadmap-tick" data-tick="1" data-reached="false" data-active="false"></span>
+            <span class="roadmap-tick" data-tick="2" data-reached="false" data-active="false"></span>
+            <span class="roadmap-tick" data-tick="3" data-reached="false" data-active="false"></span>
+
+            <div class="roadmap-cart" data-roadmap-cart>
+              <img
+                class="roadmap-cart-hull pixel-sprite"
+                src="assets/minecart-top.png"
+                width="48"
+                height="60"
+                alt=""
+              >
+              <div class="roadmap-cargo-stack" data-cargo-stack>
+                <img class="roadmap-cargo pixel-sprite" src="assets/cargo-lamp.png" width="30" height="30" data-cargo="0" data-active="true" alt="">
+                <img class="roadmap-cargo pixel-sprite" src="assets/cargo-map.png" width="30" height="30" data-cargo="1" data-active="false" alt="">
+                <img class="roadmap-cargo pixel-sprite" src="assets/cargo-cmd.png" width="30" height="30" data-cargo="2" data-active="false" alt="">
+                <img class="roadmap-cargo pixel-sprite" src="assets/cargo-chest.png" width="30" height="30" data-cargo="3" data-active="false" alt="">
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-stations" data-roadmap-stations role="tablist" aria-label="Delivery Roadmap stations" aria-orientation="horizontal">
+            <button type="button" class="station-btn" role="tab" data-station="0" aria-selected="true">
+              <span class="st-meta">
+                <span class="st-num">01</span>
+                <span class="st-time">Usually same day</span>
+              </span>
+              <h3 class="st-title">Send idea or repo</h3>
+              <p class="st-copy">DM on Discord with Paper version, feature goal, or source link.</p>
+            </button>
+
+            <button type="button" class="station-btn" role="tab" data-station="1" aria-selected="false">
+              <span class="st-meta">
+                <span class="st-num">02</span>
+                <span class="st-time">Free · 10 min</span>
+              </span>
+              <h3 class="st-title">Scope &amp; fixed quote</h3>
+              <p class="st-copy">Quick repo check (Paper API only, no NMS). You get a fixed price and ETA.</p>
+            </button>
+
+            <button type="button" class="station-btn" role="tab" data-station="2" data-featured="true" aria-selected="false">
+              <span class="st-meta">
+                <span class="st-num">03</span>
+                <span class="st-time">48-72h build</span>
+              </span>
+              <h3 class="st-title">Build &amp; video proof</h3>
+              <span class="st-badge-row">
+                <span class="st-badge">DEMO FIRST (&lt;$50)</span>
+              </span>
+              <p class="st-copy">60s uncut demo video + clean console log tested live on Paper 26.3.</p>
+            </button>
+
+            <button type="button" class="station-btn" role="tab" data-station="3" aria-selected="false">
+              <span class="st-meta">
+                <span class="st-num">04</span>
+                <span class="st-time">After approval</span>
+              </span>
+              <h3 class="st-title">Pay, JAR &amp; 7d fixes</h3>
+              <p class="st-copy">Receive JAR + YAML config (non-exclusive source on request). 7-day free fixes for bugs in my code.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="roadmap-footer">
+          <p class="roadmap-note">Orders $50+: 50% deposit starts step 03.</p>
+          <div class="roadmap-ctrl-row">
+            <div class="roadmap-dwell-bar" data-dwell-bar aria-hidden="true">
+              <div class="roadmap-dwell-fill" data-dwell-fill></div>
+            </div>
+            <button type="button" class="roadmap-mini-btn" data-roadmap-pause aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title">FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>How do I pay?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>After you approve the video demo and console log. All pricing is in USD. Accepted payment method: PayPal (arranged via Discord).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>Do I get the source code?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>Yes - for custom plugins you get the full Java source after payment, licensed non-exclusively for your own server maintenance (no resale or redistribution). For ports and bugfixes, you send your existing repo and get the updated source back.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>What if a bug shows up later?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Every order includes a free 7-day bugfix warranty for bugs within the delivered scope. Message troxes on Discord with the console log and I will fix it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-links">
+        <span>© 2026 TroxLabs</span>
+        <span aria-hidden="true">·</span>
+        <span>Discord: <strong>troxes</strong></span>
+        <span aria-hidden="true">·</span>
+        <a href="https://builtbybit.com/creators/troxes.378156/" target="_blank" rel="noopener noreferrer">BuiltByBit</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.spigotmc.org/members/troxes.1371043/" target="_blank" rel="noopener noreferrer">SpigotMC</a>
+      </p>
+      <p class="footer-note">Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-sticky-bar">
+    <a
+      class="btn btn-primary btn-block"
+      href="https://discord.gg/sSWRGkjNM6"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Message troxes on Discord</a>
+  </div>
+
+  <!-- Clipboard Status Toast -->
+  <div id="copy-toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
