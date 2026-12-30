@@ -421,9 +421,249 @@
     update();
   }
 
+  function wireHeroPotion() {
+    var stage = document.querySelector("[data-potion-stage]");
+    if (!stage) return;
+
+    var btn = stage.querySelector("[data-potion-btn]");
+    var svg = stage.querySelector(".potion-svg");
+    var fxLayer = stage.querySelector("[data-potion-fx]");
+    var liveEl = stage.querySelector("[data-potion-live]");
+
+    if (!btn || !svg || !fxLayer) return;
+
+    var BUFFS = ["+Haste II", "+Paper 26.3", "+Zero NMS", "+Clean Config", "+20.0 TPS"];
+    var BUBBLE_COLORS = ["#F48C37", "#D96B27", "#1C1917", "#F48C37", "#D96B27"];
+    var BUBBLE_X = [-24, -10, 4, 16, 26];
+    var BUBBLE_Y = [-48, -68, -56, -72, -46];
+    var BUBBLE_SIZE = [6, 8, 6, 8, 6];
+    var reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var buffIndex = 0;
+    var wobbleTimer = null;
+    var activeTagTimer = null;
+
+    function clearExistingTag() {
+      var oldTags = fxLayer.querySelectorAll(".potion-buff-tag");
+      for (var i = 0; i < oldTags.length; i += 1) {
+        oldTags[i].remove();
+      }
+      if (activeTagTimer) {
+        window.clearTimeout(activeTagTimer);
+        activeTagTimer = null;
+      }
+    }
+
+    function spawnBurstBubbles() {
+      for (var i = 0; i < 5; i += 1) {
+        (function (idx) {
+          var bubble = document.createElement("span");
+          bubble.className = "potion-burst-bubble";
+          bubble.style.setProperty("--bx", BUBBLE_X[idx] + "px");
+          bubble.style.setProperty("--by", BUBBLE_Y[idx] + "px");
+          bubble.style.setProperty("--b-size", BUBBLE_SIZE[idx] + "px");
+          bubble.style.setProperty("--b-color", BUBBLE_COLORS[idx]);
+          fxLayer.appendChild(bubble);
+
+          var cleaned = false;
+          function cleanup() {
+            if (cleaned) return;
+            cleaned = true;
+            bubble.remove();
+          }
+          bubble.addEventListener("animationend", cleanup, { once: true });
+          window.setTimeout(cleanup, 850);
+        })(i);
+      }
+    }
+
+    btn.addEventListener("click", function () {
+      var reduced = reducedQuery.matches;
+      var buff = BUFFS[buffIndex];
+      buffIndex = (buffIndex + 1) % BUFFS.length;
+
+      if (liveEl) {
+        liveEl.textContent = buff;
+      }
+
+      clearExistingTag();
+
+      var tag = document.createElement("span");
+      tag.className = reduced ? "potion-buff-tag is-static" : "potion-buff-tag";
+      tag.textContent = buff;
+      fxLayer.appendChild(tag);
+
+      if (reduced) {
+        activeTagTimer = window.setTimeout(function () {
+          tag.remove();
+          activeTagTimer = null;
+        }, 1100);
+        return;
+      }
+
+      svg.classList.remove("is-wobbling");
+      void svg.offsetWidth;
+      svg.classList.add("is-wobbling");
+      if (wobbleTimer) {
+        window.clearTimeout(wobbleTimer);
+      }
+      wobbleTimer = window.setTimeout(function () {
+        svg.classList.remove("is-wobbling");
+        wobbleTimer = null;
+      }, 420);
+      svg.addEventListener(
+        "animationend",
+        function () {
+          svg.classList.remove("is-wobbling");
+        },
+        { once: true }
+      );
+
+      spawnBurstBubbles();
+
+      var tagRemoved = false;
+      function removeTag() {
+        if (tagRemoved) return;
+        tagRemoved = true;
+        tag.remove();
+      }
+      tag.addEventListener("animationend", removeTag, { once: true });
+      activeTagTimer = window.setTimeout(removeTag, 1150);
+    });
+  }
+
+  function wireBriefBuilder() {
+    var rootEl = document.querySelector("[data-brief-builder]");
+    if (!rootEl) return;
+
+    var toggleBtn = rootEl.querySelector("[data-brief-toggle]");
+    var panel = document.getElementById("brief-panel");
+    var outputEl = rootEl.querySelector("[data-brief-output]");
+    var copyBtn = rootEl.querySelector("[data-brief-copy]");
+    var statusEl = rootEl.querySelector("[data-brief-status]");
+    var notesEl = rootEl.querySelector("[data-brief-notes]");
+    var inputs = rootEl.querySelectorAll("input");
+
+    if (!toggleBtn || !panel || !outputEl) return;
+
+    var copyTimer = null;
+
+    toggleBtn.setAttribute("aria-expanded", "false");
+    panel.hidden = true;
+
+    toggleBtn.addEventListener("click", function () {
+      var expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      toggleBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      panel.hidden = expanded;
+    });
+
+    function getCheckedInput(name) {
+      return rootEl.querySelector('input[name="' + name + '"]:checked');
+    }
+
+    function getCheckedValue(name, fallback) {
+      var checked = getCheckedInput(name);
+      return checked ? checked.value : fallback;
+    }
+
+    function syncSelectedClasses() {
+      var labels = rootEl.querySelectorAll(".brief-choice, .brief-check");
+      for (var i = 0; i < labels.length; i += 1) {
+        var input = labels[i].querySelector("input");
+        labels[i].classList.toggle("is-selected", Boolean(input && input.checked));
+      }
+    }
+
+    function buildBriefText() {
+      var serviceInput = getCheckedInput("brief-service");
+      var paceInput = getCheckedInput("brief-pace");
+      var service = serviceInput ? serviceInput.value : "Port / Bugfix ($20)";
+      var version = getCheckedValue("brief-version", "Paper 26.3");
+      var pace = paceInput ? paceInput.value : "Standard 48-72h";
+      var basePrice = serviceInput ? (Number(serviceInput.getAttribute("data-base-price")) || 20) : 20;
+      var isPlus = Boolean(serviceInput && serviceInput.getAttribute("data-plus") === "true");
+      var paceDiscount = paceInput ? (Number(paceInput.getAttribute("data-discount")) || 0) : 0;
+      var finalPrice = Math.round(basePrice * (1 - paceDiscount / 100) * 100) / 100;
+      var priceStr = "$" + (Number.isInteger(finalPrice) ? String(finalPrice) : finalPrice.toFixed(2)) + (isPlus ? "+" : "");
+      var discountLabel = paceDiscount > 0 ? "20% sitewide + 10% +3d pace" : "20% sitewide";
+      var addonNodes = rootEl.querySelectorAll('input[name="brief-addon"]:checked');
+      var addons = [];
+      for (var i = 0; i < addonNodes.length; i += 1) {
+        addons.push(addonNodes[i].value);
+      }
+      var addonText = addons.length > 0 ? addons.join(", ") : "None";
+      var notes = notesEl ? notesEl.value.trim().replace(/\s+/g, " ") : "";
+
+      syncSelectedClasses();
+
+      var lines = [
+        "TroxLabs Commission Brief",
+        "Service: " + service,
+        "Target: " + version,
+        "Add-ons: " + addonText,
+        "Pace: " + pace,
+        "Estimate: " + priceStr + " (" + discountLabel + ")",
+        "Repo / Idea: " + (notes || "[link or 1-2 lines]")
+      ];
+      outputEl.textContent = lines.join("\n");
+    }
+
+    for (var j = 0; j < inputs.length; j += 1) {
+      inputs[j].addEventListener("change", buildBriefText);
+    }
+
+    if (notesEl) {
+      notesEl.addEventListener("input", buildBriefText);
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = outputEl.textContent || "";
+
+        function handleResult(ok) {
+          if (copyTimer) {
+            window.clearTimeout(copyTimer);
+            copyTimer = null;
+          }
+          if (ok) {
+            copyBtn.textContent = "Copied";
+            if (statusEl) {
+              statusEl.textContent = "Copied brief to clipboard";
+            }
+            copyTimer = window.setTimeout(function () {
+              copyBtn.textContent = "Copy brief";
+              copyTimer = null;
+            }, 2000);
+          } else {
+            if (statusEl) {
+              statusEl.textContent = "Copy failed - select text above";
+            }
+          }
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              handleResult(true);
+            },
+            function () {
+              handleResult(fallbackCopy(text));
+            }
+          );
+          return;
+        }
+        handleResult(fallbackCopy(text));
+      });
+    }
+
+    buildBriefText();
+  }
+
   wireCopyButtons();
+  wireBriefBuilder();
   wireFaqAccordion();
   wireImageFallbacks();
   wireDeliveryRoadmap();
   wireScrollCues();
+  wireHeroPotion();
 })();
