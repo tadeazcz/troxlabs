@@ -437,6 +437,11 @@
         lastPaintedStop = res.nearest;
         lastPaintedMode = "drag";
       }
+      for (var t = 0; t < STOP_COUNT; t += 1) {
+        if (ticks[t]) {
+          ticks[t].setAttribute("data-reached", res.pos >= anchors[t] - 12 ? "true" : "false");
+        }
+      }
       setCartPositionAt(res.pos);
     }
 
@@ -574,6 +579,10 @@
     goToStation(isReduced() ? 2 : 0, false);
   }
 
+  var smoothScrollToY = function (y) {
+    window.scrollTo(0, y);
+  };
+
   function wireSmoothScroll() {
     var reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     var rafId = null;
@@ -648,8 +657,51 @@
       rafId = window.requestAnimationFrame(step);
     }
 
+    smoothScrollToY = function (destY) {
+      refreshMaxY();
+      var clamped = Math.min(cachedMaxY, Math.max(0, destY));
+      if (reducedQuery.matches) {
+        stopWheelScroll();
+        scrollInstant(clamped);
+        return;
+      }
+      currentY = window.scrollY || window.pageYOffset || 0;
+      targetY = clamped;
+      root.classList.add("is-wheel-scrolling");
+      if (rafId === null) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    var hashLinks = document.querySelectorAll('a[href^="#"]');
+    for (var h = 0; h < hashLinks.length; h += 1) {
+      hashLinks[h].addEventListener("click", function (ev) {
+        var link = ev.currentTarget;
+        if (link.hasAttribute("data-brief-open")) return;
+        var href = link.getAttribute("href");
+        if (!href || href === "#") return;
+        if (href === "#top") {
+          ev.preventDefault();
+          smoothScrollToY(0);
+          return;
+        }
+        var targetEl = document.querySelector(href);
+        if (!targetEl) return;
+        ev.preventDefault();
+        var top = targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 84;
+        smoothScrollToY(top);
+        if (window.history && window.history.replaceState) {
+          try {
+            window.history.replaceState(null, "", href);
+          } catch (_err) {}
+        }
+      });
+    }
+
     window.addEventListener("wheel", function (ev) {
       if (ev.ctrlKey || reducedQuery.matches || ev.defaultPrevented) return;
+      if (document.querySelector("dialog[open]")) return;
       var dy = ev.deltaY;
       if (!dy) return;
       if (ev.deltaMode === 1) dy *= 32;
@@ -681,6 +733,135 @@
     window.addEventListener("keydown", stopWheelScroll, { passive: true });
     window.addEventListener("mousedown", stopWheelScroll, { passive: true });
     window.addEventListener("hashchange", stopWheelScroll, { passive: true });
+  }
+
+  function wireNavScrollSpy() {
+    var links = document.querySelectorAll('.nav-list a[href^="#"]');
+    if (!links.length) return;
+
+    var entries = [];
+    for (var i = 0; i < links.length; i += 1) {
+      var href = links[i].getAttribute("href");
+      var sec = href ? document.querySelector(href) : null;
+      if (sec) {
+        entries.push({ link: links[i], section: sec, top: 0 });
+      }
+    }
+    if (!entries.length) return;
+
+    var rafId = null;
+    var lastActive = -2;
+
+    function measure() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      for (var i = 0; i < entries.length; i += 1) {
+        entries[i].top = entries[i].section.getBoundingClientRect().top + y;
+      }
+    }
+
+    function update() {
+      rafId = null;
+      var probe = (window.scrollY || window.pageYOffset || 0) + 140;
+      var activeIdx = -1;
+      for (var i = 0; i < entries.length; i += 1) {
+        if (entries[i].top <= probe) {
+          activeIdx = i;
+        }
+      }
+      if (activeIdx === lastActive) return;
+      lastActive = activeIdx;
+      for (var j = 0; j < entries.length; j += 1) {
+        var on = j === activeIdx;
+        entries[j].link.classList.toggle("is-active", on);
+        if (on) {
+          entries[j].link.setAttribute("aria-current", "location");
+        } else {
+          entries[j].link.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    function schedule() {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(update);
+    }
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        measure();
+        schedule();
+      });
+      ro.observe(document.body);
+    }
+    window.addEventListener("resize", function () {
+      measure();
+      schedule();
+    }, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measure();
+        update();
+      });
+    }
+    measure();
+    update();
+  }
+
+  function wireWorkLightbox() {
+    var dialog = document.getElementById("work-lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+
+    var titleEl = dialog.querySelector("[data-lightbox-title]");
+    var linkEl = dialog.querySelector("[data-lightbox-link]");
+    var imgEl = dialog.querySelector("[data-lightbox-img]");
+    var closeBtn = dialog.querySelector("[data-lightbox-close]");
+    var cards = document.querySelectorAll(".work-card");
+
+    function openForCard(card) {
+      var media = card.querySelector(".work-media");
+      var img = media ? media.querySelector("img") : null;
+      if (!media || !img || media.classList.contains("is-missing")) return;
+
+      var h3 = card.querySelector("h3");
+      var extLink = card.querySelector(".text-link");
+      if (titleEl) titleEl.textContent = h3 ? h3.textContent : "";
+      if (linkEl && extLink) linkEl.href = extLink.href;
+      if (imgEl) {
+        imgEl.src = img.currentSrc || img.src;
+        imgEl.alt = img.alt;
+      }
+      dialog.showModal();
+    }
+
+    for (var i = 0; i < cards.length; i += 1) {
+      (function (card) {
+        var zoomBtn = card.querySelector("[data-lightbox-open]");
+        var cardImg = card.querySelector(".work-media img");
+        if (zoomBtn) {
+          zoomBtn.addEventListener("click", function () {
+            openForCard(card);
+          });
+        }
+        if (cardImg) {
+          cardImg.addEventListener("click", function () {
+            openForCard(card);
+          });
+        }
+      })(cards[i]);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        dialog.close();
+      });
+    }
+
+    dialog.addEventListener("click", function (ev) {
+      if (ev.target === dialog) {
+        dialog.close();
+      }
+    });
   }
 
   function wireScrollCues() {
@@ -854,8 +1035,11 @@
     var outputEl = rootEl.querySelector("[data-brief-output]");
     var copyBtn = rootEl.querySelector("[data-brief-copy]");
     var statusEl = rootEl.querySelector("[data-brief-status]");
+    var estimateEl = rootEl.querySelector("[data-brief-estimate]");
+    var resetBtn = rootEl.querySelector("[data-brief-reset]");
     var notesEl = rootEl.querySelector("[data-brief-notes]");
     var inputs = rootEl.querySelectorAll("input");
+    var STORAGE_KEY = "troxlabs-brief-v1";
 
     if (!toggleBtn || !panel || !outputEl) return;
 
@@ -869,6 +1053,22 @@
       toggleBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
       panel.hidden = expanded;
     });
+
+    function openBriefPanel(focusNotes) {
+      toggleBtn.setAttribute("aria-expanded", "true");
+      panel.hidden = false;
+      var top = rootEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 92;
+      smoothScrollToY(top);
+      if (focusNotes && notesEl) {
+        window.setTimeout(function () {
+          try {
+            notesEl.focus({ preventScroll: true });
+          } catch (_err) {
+            notesEl.focus();
+          }
+        }, 280);
+      }
+    }
 
     function getCheckedInput(name) {
       return rootEl.querySelector('input[name="' + name + '"]:checked');
@@ -887,7 +1087,64 @@
       }
     }
 
-    function buildBriefText() {
+    function saveState() {
+      try {
+        var checkedAddons = [];
+        var nodes = rootEl.querySelectorAll('input[name="brief-addon"]:checked');
+        for (var i = 0; i < nodes.length; i += 1) {
+          checkedAddons.push(nodes[i].value);
+        }
+        window.sessionStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            service: getCheckedValue("brief-service", "Port / Bugfix ($20)"),
+            version: getCheckedValue("brief-version", "Paper 26.3"),
+            pace: getCheckedValue("brief-pace", "Standard 48-72h"),
+            addons: checkedAddons,
+            notes: notesEl ? notesEl.value : ""
+          })
+        );
+      } catch (_err) {}
+    }
+
+    function restoreState() {
+      try {
+        var raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var data = JSON.parse(raw);
+        if (!data || typeof data !== "object") return;
+        var i;
+        if (data.service) {
+          var sNodes = rootEl.querySelectorAll('input[name="brief-service"]');
+          for (i = 0; i < sNodes.length; i += 1) {
+            if (sNodes[i].value === data.service) sNodes[i].checked = true;
+          }
+        }
+        if (data.version) {
+          var vNodes = rootEl.querySelectorAll('input[name="brief-version"]');
+          for (i = 0; i < vNodes.length; i += 1) {
+            if (vNodes[i].value === data.version) vNodes[i].checked = true;
+          }
+        }
+        if (data.pace) {
+          var pNodes = rootEl.querySelectorAll('input[name="brief-pace"]');
+          for (i = 0; i < pNodes.length; i += 1) {
+            if (pNodes[i].value === data.pace) pNodes[i].checked = true;
+          }
+        }
+        if (Array.isArray(data.addons)) {
+          var aNodes = rootEl.querySelectorAll('input[name="brief-addon"]');
+          for (i = 0; i < aNodes.length; i += 1) {
+            aNodes[i].checked = data.addons.indexOf(aNodes[i].value) !== -1;
+          }
+        }
+        if (notesEl && typeof data.notes === "string") {
+          notesEl.value = data.notes;
+        }
+      } catch (_err) {}
+    }
+
+    function buildBriefText(skipSave) {
       var serviceInput = getCheckedInput("brief-service");
       var paceInput = getCheckedInput("brief-pace");
       var service = serviceInput ? serviceInput.value : "Port / Bugfix ($20)";
@@ -898,6 +1155,7 @@
       var paceDiscount = paceInput ? (Number(paceInput.getAttribute("data-discount")) || 0) : 0;
       var finalPrice = Math.round(basePrice * (1 - paceDiscount / 100) * 100) / 100;
       var priceStr = "$" + (Number.isInteger(finalPrice) ? String(finalPrice) : finalPrice.toFixed(2)) + (isPlus ? "+" : "");
+      var totalPct = paceDiscount > 0 ? 28 : 20;
       var discountLabel = paceDiscount > 0 ? "20% sitewide + 10% +3d pace" : "20% sitewide";
       var addonNodes = rootEl.querySelectorAll('input[name="brief-addon"]:checked');
       var addons = [];
@@ -909,6 +1167,10 @@
 
       syncSelectedClasses();
 
+      if (estimateEl) {
+        estimateEl.textContent = priceStr + " (-" + totalPct + "%)";
+      }
+
       var lines = [
         "TroxLabs Commission Brief",
         "Service: " + service,
@@ -919,14 +1181,78 @@
         "Repo / Idea: " + (notes || "[link or 1-2 lines]")
       ];
       outputEl.textContent = lines.join("\n");
+
+      if (!skipSave) {
+        saveState();
+      }
     }
 
     for (var j = 0; j < inputs.length; j += 1) {
-      inputs[j].addEventListener("change", buildBriefText);
+      inputs[j].addEventListener("change", function () {
+        buildBriefText(false);
+      });
     }
 
     if (notesEl) {
-      notesEl.addEventListener("input", buildBriefText);
+      notesEl.addEventListener("input", function () {
+        buildBriefText(false);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        var i;
+        var sNodes = rootEl.querySelectorAll('input[name="brief-service"]');
+        for (i = 0; i < sNodes.length; i += 1) sNodes[i].checked = i === 0;
+        var vNodes = rootEl.querySelectorAll('input[name="brief-version"]');
+        for (i = 0; i < vNodes.length; i += 1) vNodes[i].checked = i === 0;
+        var pNodes = rootEl.querySelectorAll('input[name="brief-pace"]');
+        for (i = 0; i < pNodes.length; i += 1) pNodes[i].checked = i === 0;
+        var aNodes = rootEl.querySelectorAll('input[name="brief-addon"]');
+        for (i = 0; i < aNodes.length; i += 1) aNodes[i].checked = false;
+        if (notesEl) notesEl.value = "";
+        try {
+          window.sessionStorage.removeItem(STORAGE_KEY);
+        } catch (_err) {}
+        buildBriefText(true);
+        if (statusEl) {
+          statusEl.textContent = "Brief reset";
+        }
+      });
+    }
+
+    var openLinks = document.querySelectorAll("[data-brief-open]");
+    for (var k = 0; k < openLinks.length; k += 1) {
+      openLinks[k].addEventListener("click", function (ev) {
+        ev.preventDefault();
+        openBriefPanel(false);
+      });
+    }
+
+    var presetBtns = document.querySelectorAll("[data-brief-preset]");
+    for (var m = 0; m < presetBtns.length; m += 1) {
+      presetBtns[m].addEventListener("click", function (ev) {
+        var preset = ev.currentTarget.getAttribute("data-brief-preset");
+        var sNodes = rootEl.querySelectorAll('input[name="brief-service"]');
+        var aNodes = rootEl.querySelectorAll('input[name="brief-addon"]');
+        var i;
+        for (i = 0; i < sNodes.length; i += 1) {
+          if (preset === "port") {
+            sNodes[i].checked = sNodes[i].value.indexOf("Port") !== -1;
+          } else {
+            sNodes[i].checked = sNodes[i].value.indexOf("Small Custom") !== -1;
+          }
+        }
+        for (i = 0; i < aNodes.length; i += 1) {
+          if (preset === "port" && aNodes[i].value === "10-min repo check") {
+            aNodes[i].checked = true;
+          } else if (preset === "custom" && aNodes[i].value === "Clean YAML/HEX config") {
+            aNodes[i].checked = true;
+          }
+        }
+        buildBriefText(false);
+        openBriefPanel(true);
+      });
     }
 
     if (copyBtn) {
@@ -969,15 +1295,18 @@
       });
     }
 
-    buildBriefText();
+    restoreState();
+    buildBriefText(true);
   }
 
   wireCopyButtons();
   wireBriefBuilder();
   wireFaqAccordion();
   wireImageFallbacks();
+  wireWorkLightbox();
   wireDeliveryRoadmap();
   wireScrollCues();
   wireSmoothScroll();
+  wireNavScrollSpy();
   wireHeroPotion();
 })();

@@ -156,6 +156,23 @@ h3 {
   letter-spacing: 0.03em;
 }
 
+.promo-link {
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.promo-link:hover,
+.promo-link:focus-visible {
+  color: var(--surface-warm);
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -230,6 +247,13 @@ h3 {
 .nav-list a:hover {
   background-color: var(--surface-warm);
   border-color: var(--ink);
+}
+
+.nav-list a.is-active,
+.nav-list a[aria-current="location"] {
+  background-color: var(--surface-warm);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .header-actions {
@@ -872,6 +896,31 @@ h3 {
   border: 2px solid var(--ink);
 }
 
+.pricing-preset-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 10px 4px 2px;
+  margin-top: 4px;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pricing-preset-link:hover,
+.pricing-preset-link:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent-hover);
+}
+
 .zerorisk-bar {
   background-color: var(--ink);
   color: var(--bg);
@@ -1109,6 +1158,14 @@ h3 {
   min-width: 0;
 }
 
+.brief-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
 .brief-preview-label {
   margin: 0;
   font-family: var(--font-mono);
@@ -1117,6 +1174,19 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+.brief-est-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background-color: var(--ink);
+  color: var(--bg);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .brief-output {
@@ -1151,6 +1221,13 @@ h3 {
   text-align: center;
 }
 
+.brief-preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
 .brief-live {
   margin: 0;
   min-height: 1.25em;
@@ -1158,6 +1235,25 @@ h3 {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+.brief-reset-btn {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brief-reset-btn:hover,
+.brief-reset-btn:focus-visible {
+  background-color: var(--bg);
 }
 
 /* Work Bento Grid */
@@ -1187,6 +1283,125 @@ h3 {
   height: 100%;
   object-fit: cover;
   display: block;
+  cursor: zoom-in;
+}
+
+.work-zoom-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.work-zoom-btn:hover,
+.work-zoom-btn:focus-visible {
+  background-color: var(--accent);
+  transform: translate(-1px, -1px);
+}
+
+.work-media.is-missing .work-zoom-btn,
+.no-js .work-zoom-btn {
+  display: none;
+}
+
+.work-lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(960px, calc(100vw - 32px));
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+}
+
+.work-lightbox::backdrop {
+  background-color: rgba(28, 25, 23, 0.78);
+}
+
+.lightbox-frame {
+  background-color: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  background-color: var(--surface-warm);
+  border-bottom: 2px solid var(--ink);
+}
+
+.lightbox-title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lightbox-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.lightbox-ext {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.lightbox-close {
+  appearance: none;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background-color: var(--accent);
+}
+
+.lightbox-media {
+  background-color: var(--ink);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .work-media.is-missing {
@@ -1242,6 +1457,26 @@ h3 {
   color: var(--muted);
   margin-bottom: var(--s-4);
   flex: 1;
+}
+
+.work-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+}
+
+.work-specs li {
+  padding: 2px 7px;
+  background-color: var(--surface-warm);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .text-link {
@@ -1381,6 +1616,12 @@ h3 {
   width: 48px;
   height: 60px;
   transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 140ms ease;
+}
+
+.roadmap-cart:hover .roadmap-cart-hull,
+.roadmap-cart.is-dragging .roadmap-cart-hull {
+  transform: translate(-50%, -50%) rotate(90deg) scale(1.07);
 }
 
 /* Cargo stack stays strictly unrotated (0deg) on both desktop and mobile */
@@ -1561,8 +1802,15 @@ h3 {
 
 .roadmap-ctrl-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.roadmap-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .roadmap-dwell-bar {
@@ -1607,7 +1855,8 @@ h3 {
 
 .no-js .roadmap-rail-zone,
 .no-js .roadmap-ctrl-row,
-.no-js .roadmap-status {
+.no-js .roadmap-status,
+.no-js .roadmap-hint {
   display: none;
 }
 
@@ -1691,6 +1940,15 @@ h3 {
   margin-bottom: 0;
 }
 
+.inline-brief-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .no-js .faq-panel[hidden] {
   display: block;
 }
@@ -1729,10 +1987,43 @@ h3 {
   text-underline-offset: 3px;
 }
 
+.footer-copy-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footer-copy-btn:hover,
+.footer-copy-btn:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent-hover);
+}
+
 .footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
   font-size: 0.875rem;
   color: var(--muted);
   margin-bottom: 0;
+}
+
+.footer-top-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .mobile-sticky-bar {
@@ -1815,6 +2106,11 @@ h3 {
     width: 48px;
     height: 60px;
     transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .roadmap-cart:hover .roadmap-cart-hull,
+  .roadmap-cart.is-dragging .roadmap-cart-hull {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.07);
   }
 
   .roadmap-stations {
@@ -2007,8 +2303,14 @@ h3 {
 
   .btn:hover,
   .card:hover,
-  .station-btn[aria-selected="true"] {
+  .station-btn[aria-selected="true"],
+  .work-zoom-btn:hover {
     transform: none;
+  }
+
+  .roadmap-cart:hover .roadmap-cart-hull,
+  .roadmap-cart.is-dragging .roadmap-cart-hull {
+    transform: translate(-50%, -50%) rotate(90deg);
   }
 
   .roadmap-dwell-bar {

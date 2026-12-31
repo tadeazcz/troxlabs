@@ -1,0 +1,26 @@
+{
+  "name": "TroxLabs - Paper Plugin Ports & Custom Plugins",
+  "short_name": "TroxLabs",
+  "description": "Minecraft Paper plugin developer. Ports to 1.21-26.3+ from $20, custom plugins from $32. Video demo before you pay.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#FAF3E8",
+  "theme_color": "#D96B27",
+  "icons": [
+    {
+      "src": "assets/logo/troxlabs-logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/troxlabs-logo-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/troxlabs-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
